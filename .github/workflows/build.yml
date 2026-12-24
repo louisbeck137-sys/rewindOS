@@ -1,0 +1,36 @@
+name: Build rewindOS 1.0
+
+on:
+  push:
+    branches:
+      - main
+      - remake/1.0
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential gcc nasm xorriso mtools git
+
+      - name: Build bootable ISO
+        run: |
+          make setup
+          make iso
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rewindOS-1.0-iso
+          path: build/rewindOS-1.0.iso
+          if-no-files-found: error
+          retention-days: 30
