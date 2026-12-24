@@ -18,7 +18,7 @@ all: iso
 setup:
 	mkdir -p vendor
 	@if [ ! -d "$(LIMINE_DIR)/.git" ]; then \
-		git clone --depth=1 --branch=v8.x https://github.com/limine-bootloader/limine.git "$(LIMINE_DIR)"; \
+		git clone --depth=1 --branch=v8.x-binary https://github.com/limine-bootloader/limine.git "$(LIMINE_DIR)"; \
 	fi
 	$(MAKE) -C $(LIMINE_DIR)
 
