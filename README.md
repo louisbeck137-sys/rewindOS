@@ -1,34 +1,69 @@
-⚠️ WARNING ⚠️: rewindOS is experimental software and is NOT currently secure enough for everyday or production use.
+# rewindOS 1.0
 
-rewindOS is an early-stage operating system project. Its security has not been independently audited or thoroughly tested.
+**A custom x86_64 PC operating system with a Windows-inspired desktop.**
 
-Known security limitations
+rewindOS is an independent operating system project. It is not based on the Windows kernel. The goal is to build a complete desktop OS with its own kernel, userland, applications and eventually a Windows executable compatibility subsystem.
 
-- No mature security architecture.
-- No complete user permission system.
-- No fully developed application sandboxing.
-- No verified secure update mechanism.
-- No complete malware protection.
-- No established protection against malicious applications.
-- No guarantee against exploits, vulnerabilities or unauthorized access.
+## Current development status
 
-Important warnings
+**Version:** 1.0  
+**Track:** Remake  
+**Architecture:** x86_64  
+**Kernel:** Freestanding C  
+**Boot protocol:** Limine  
+**Assembly:** NASM (reserved for architecture-specific routines)
 
-- Do not store passwords, personal information or sensitive files on rewindOS.
-- Do not use it for banking, payments or other sensitive activities.
-- Do not install applications from untrusted sources.
-- Do not assume downloaded applications are safe.
-- Test rewindOS in a virtual machine whenever possible.
-- Use disposable virtual disks and avoid connecting experimental builds to sensitive networks.
+The first remake milestone is a bootable UEFI/BIOS ISO that initializes a framebuffer and draws the initial rewindOS desktop shell. This is an early development build, not a finished desktop operating system.
 
-Disclaimer of liability
+## Build requirements
 
-This software is provided "AS IS", without warranties of any kind, express or implied.
+On Debian or Ubuntu:
 
-The developers are not responsible for data loss, security incidents, hardware damage or other problems resulting from the use of this experimental software, to the extent permitted by applicable law.
+```sh
+sudo apt update
+sudo apt install build-essential gcc nasm xorriso mtools git
+make setup
+make iso
+```
 
-Final notice
+The output image is:
 
-Even if rewindOS is a small, relatively unknown project, security risks still exist. An obscure project is not automatically safe from hackers, malware or vulnerabilities.
+```
+build/rewindOS-1.0.iso
+```
 
-USE AT YOUR OWN RISK.
+Run it in QEMU:
+
+```sh
+qemu-system-x86_64 -m 256M -cdrom build/rewindOS-1.0.iso
+```
+
+For UEFI testing, use OVMF and attach the ISO as a CD-ROM.
+
+## Repository layout
+
+- `src/kernel.c` — kernel entry point and framebuffer desktop bring-up.
+- `include/limine.h` — Limine boot protocol definitions.
+- `limine.conf` — boot menu configuration.
+- `linker.ld` — kernel ELF layout.
+- `.github/workflows/build.yml` — automated ISO build.
+
+## Roadmap
+
+1. Boot and framebuffer initialization.
+2. Interrupt handling, physical memory manager and virtual memory.
+3. Keyboard and mouse input.
+4. Window manager and interactive desktop.
+5. Filesystem, processes and native applications.
+6. Networking and browser.
+7. PE executable loader and Windows API compatibility layer.
+
+Windows `.exe` compatibility is a future goal. It is not implemented in this initial build.
+
+## Safety
+
+rewindOS is experimental software. Test it in a virtual machine with disposable disks. Do not use it for sensitive data or everyday computing.
+
+## License
+
+The project is licensed under the MIT License. The bundled Limine header retains its own BSD Zero Clause license.
