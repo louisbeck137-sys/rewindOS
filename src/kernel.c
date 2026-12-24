@@ -11,6 +11,13 @@ static volatile uint64_t limine_requests_start_marker[4] = {
 };
 
 __attribute__((used, section(".limine_requests"), aligned(8)))
+static volatile uint64_t limine_base_revision[3] = {
+    0xf9562b2d5c95a6c8,
+    0x6a7b384944536bdc,
+    3
+};
+
+__attribute__((used, section(".limine_requests"), aligned(8)))
 static volatile struct limine_framebuffer_request framebuffer_request = {
     .id = LIMINE_FRAMEBUFFER_REQUEST,
     .revision = 0,
